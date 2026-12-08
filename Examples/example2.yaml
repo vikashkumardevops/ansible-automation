@@ -9,8 +9,16 @@
       ansible.builtin.dnf: #Always go through the ansible docs for any module to verify the mandatory parameters. 
         name: httpd
         update_cache: yes
-        state: present
+        state: present #absent (if you want to remove)
+        # autoremove: true (if you want to remove)
     - name: Task 2 - Install netstat
       ansible.builtin.dnf:
         name: net-tools
-        state: present
+        state: present #absent (if you want to remove)
+        # autoremove: true (if you want to remove)
+
+    - name: Task 3 - Enable and active service
+      ansible.builtin.service:
+        name: httpd
+        enabled: true
+        state: started

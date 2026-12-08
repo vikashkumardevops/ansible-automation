@@ -1,0 +1,28 @@
+#Installing Web-Server on Debian based Nodes.
+---
+- name: Play 1 for Installing apache & netstat on ubuntu
+  hosts: ubuntu
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Installing apache2 on ubuntu
+      ansible.builtin.apt:
+        name: apache2
+        update_cache: true
+        state: present #absent (If you want to remove the package)
+        # purge: true
+        # autoremove: true
+
+#Remember ONE TASK can only have ONE ACTION / MODULE, 
+#that's why we have created another seperate task for service module below.
+
+    - name: Start and enable apache2 service   
+      ansible.builtin.service:
+        name: apache2
+        state: started #stopped / restarted / reloaded (At least one of state and enabled are required.)
+        enabled: true #false
+ 
+    - name: Install netstat on ubuntu
+      ansible.builtin.apt:
+        name: net-tools
+        state: present #absent

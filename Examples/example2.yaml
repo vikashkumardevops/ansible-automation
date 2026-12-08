@@ -1,0 +1,16 @@
+#This Playbook is for Installation of Web-Serve & other packages in Amazon Nodes
+---
+- name: Play 1 for amazon Nodes
+  hosts: amazon #Only amazon nodes are selected out of all nodes in the hosts file.
+  become: yes #become: yes (means sudo/root access is provided to install packages)
+  gather_facts: yes # It is by default gathers facts but here i have explicitly mentioned here, we can also disable gathering facts by putting "no" to speed up the play/task execution.
+  tasks:
+    - name: Task 1 - Install httpd on amazon nodes 
+      ansible.builtin.dnf: #Always go through the ansible docs for any module to verify the mandatory parameters. 
+        name: httpd
+        update_cache: yes
+        state: present
+    - name: Task 2 - Install netstat
+      ansible.builtin.dnf:
+        name: net-tools
+        state: present

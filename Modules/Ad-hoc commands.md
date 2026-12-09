@@ -20,7 +20,8 @@ Modules:
  2. Raw 
 
 1. Command Module: $ ansible all -m command -a "xyz"
- Examples:
+
+Examples:
   - $ ansible all -m command -a "uptime"
   - $ ansible all -m command -a "free -m"
   - $ ansbile all -m command -a "touch /etc/httpd/new.conf" -b #-b is added when root/sudo access is required to execute any command.

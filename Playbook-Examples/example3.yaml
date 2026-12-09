@@ -1,0 +1,10 @@
+---
+- name: Play 1 for testing the Generic OS package manager module for all OS.
+  hosts: all
+  become: yes
+  tasks: 
+   - name: Task 1 - testing Generic module
+     ansible.builtin.package:
+      name: httpd
+      state: present
+      use: dnf

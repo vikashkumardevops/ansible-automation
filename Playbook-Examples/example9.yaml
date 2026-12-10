@@ -1,0 +1,29 @@
+---
+- name: Play to Install Apache on Ubuntu and configure the conf file of Apache.
+  hosts: ubuntu
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Task 1 to install apache on ubuntu
+      ansible.builtin.apt:
+        name: apache2
+        update_cache: yes
+        state: present
+
+    - name: Task 2 - Copying sourcecode from /sourcecode to /var/www/html
+      ansible.builtin.copy:
+        src: sourcecode/
+        dest: /var/www/html/
+
+    - name: Task 3 - Ensure the default apache port is 8080.
+      ansible.builtin.lineinfile:
+        path: /etc/apache2/ports.conf
+        regexp: '^Listen '
+        insertafter: '^#Listen '
+        line: Listen 8080
+
+    - name: Task 4 - apache2 service module.
+      ansible.builtin.service:
+        name: apache2
+        state: restarted
+        enabled: yes

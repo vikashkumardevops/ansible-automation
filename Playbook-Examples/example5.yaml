@@ -1,0 +1,15 @@
+#Playbook Formats:
+#1. Single Line format
+#2. Multiline format
+#3. Dictionary Format
+
+#This is a Single Line Format Playbook.
+---
+- name: Play 1 - For testing Single Line Playbook format.
+  hosts: amazon
+  become: yes
+  gather_facts: yes
+  tasks:
+  - ansible.builtin.copy: src=/home/devops/azure dest=/tmp/ owner=devops mode=0777
+  - ansible.builtin.file: path=/tmp/paradise state=directory
+  - ansible.builtin.dnf: name=tree state=present

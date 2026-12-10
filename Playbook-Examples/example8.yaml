@@ -1,0 +1,19 @@
+#In this Playbook we will use the import_task module feature.
+---
+- name: Play 1 - For Debian based Nodes
+  hosts: ubuntu
+  become: yes
+  gather_facts: yes
+  tasks:
+   - name: Task 1 - We are creating a import_tasks here.
+     ansible.builtin.import_tasks:
+      file: import-tasks/task1.yaml
+
+- name: Play 2 - For RedHat based Nodes
+  hosts: amazon
+  become: yes
+  gather_facts: yes
+  tasks:
+   - name:  Task 1 - Import tasks for RedHat Nodes
+     ansible.builtin.import_tasks:
+      file: import-tasks/task2.yaml

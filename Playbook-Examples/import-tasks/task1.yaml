@@ -1,0 +1,12 @@
+---
+   - name: Task 1 - copy module for ubuntu
+     ansible.builtin.copy:
+      src: /home/devops/rds
+      dest: /tmp/
+      owner: devops
+      mode: 0655
+
+   - name: Task 2 - File module for ubuntu
+     ansible.builtin.file:
+      path: /tmp/awsvpc
+      state: directory

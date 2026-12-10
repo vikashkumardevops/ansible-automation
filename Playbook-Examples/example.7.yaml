@@ -1,0 +1,59 @@
+#This playbook will be run on different OS distribution Nodes.
+---
+- name: Play 1 - For Ubuntu Nodes.
+  hosts: ubuntu
+  become: yes
+  gather_facts: yes
+  tasks:
+   - name: Task 1 - Copy Module
+     ansible.builtin.copy:
+      src: /home/devops/awsfile
+      dest: /tmp/
+      owner: devops
+      mode: 0644
+
+   - name: Task 2 - File Module
+     ansible.builtin.file:
+      path: /home/devops/vpc
+      state: directory
+
+   - name: Task 3 - apt module
+     ansible.builtin.apt:
+      name: nginx
+      update_cache: yes
+      state: present
+
+   - name: Task 4 - service module
+     ansible.builtin.service:
+      name: nginx
+      state: started
+      enabled: yes
+
+- name: Play 2 - For Amazon Nodes (RedHat Based)
+  hosts: amazon
+  become: yes
+  gather_facts: yes
+  tasks: 
+   - name: Task 1 - Copy Module.
+     ansible.builtin.copy:
+      src: /home/devops/ec2
+      dest: /tmp/
+      owner: devops
+      mode: 0655
+
+   - name: Task 2 - File Module.
+     ansible.builtin.file:
+      path: /home/devops/vnet 
+      state: touch
+
+   - name: Task 3 - dnf module
+     ansible.builtin.dnf:
+      name: nginx
+      update_cache: yes
+      state: present
+
+   - name: Task 4 - service module
+     ansible.builtin.service:
+      name: nginx
+      state: restarted
+      enabled: yes

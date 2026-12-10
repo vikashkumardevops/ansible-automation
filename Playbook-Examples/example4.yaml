@@ -54,3 +54,8 @@
       name: unzip
       update_cache: yes
       state: present
+
+   - name: Task 8 - file module to create a directory
+     ansible.builtin.file:
+      path: /home/devops/gcp
+      state: directory

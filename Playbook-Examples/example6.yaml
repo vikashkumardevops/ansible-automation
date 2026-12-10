@@ -1,0 +1,22 @@
+#Playbook Formats:
+#1. Single Line format
+#2. Multiline format
+#3. Dictionary Format
+
+#This is a Multi Line Format Playbook.
+---
+- name: Play for multiline format Playbook.
+  hosts: amazon
+  become: yes
+  gather_facts: yes
+  tasks:
+   - ansible.builtin.copy: src=/home/devops/gta
+                           dest=/tmp/
+                           owner=devops
+                           mode=0644
+
+   - ansible.builtin.file: path=/home/devops/hurricane
+                           state=directory
+
+   - ansible.builtin.dnf: name=wget
+                          state=present

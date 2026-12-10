@@ -7,7 +7,7 @@
   tasks:
    - name: Task 1 - We are creating a import_tasks here.
      ansible.builtin.import_tasks:
-      file: import-tasks/task1.yaml
+      file: import-tasks/task1.yaml #Here you have to mention the /path/to/your/task.yaml that you want to import.
 
 - name: Play 2 - For RedHat based Nodes
   hosts: amazon

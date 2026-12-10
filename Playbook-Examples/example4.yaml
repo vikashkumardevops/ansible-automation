@@ -1,0 +1,56 @@
+#This example is to practice the Copy, File & apt Module.
+
+---
+- name: Play 1 is to use the module (file, copy & apt) on ubuntu nodes.
+  hosts: ubuntu
+  become: yes
+  gather_facts: yes
+  tasks:
+   - name: Task 1 - File Module
+     ansible.builtin.file:
+      path: /home/devops/babu #Path where you want to create your file/directory.
+      state: touch #touch will create a new file, directory - will create a new directory.
+      # State Choices:
+# "absent": The path should not exist. As needed, files, hard links and symlinks will be unlinked, directories will be recursively deleted. In the case of a directory, if diff is declared, you will see the files and folders deleted listed under path_contents. The action will not fail if the path does not exist as the state did not change.
+# "directory": The target is a directory. If needed, all intermediate subdirectories will be created, using the supplied permissions.
+# "file": The path is a file. If no other options were specified, it can be used to query the current information of the path.
+# "hard": The path is a hard link to the specified src.
+# "link": The path is a symbolic link to the specified src. Other options can be applied depending on follow setting, depending on filesystem support. For example, mode and owner are often not applicable on the link itself.
+# "touch": If the path does not exist, an empty file will be created. Otherwise, an existing file or directory will receive updated file access and modification times (similar to the way touch works from the command line). As such, this will always result in a changed state.
+
+   - name: Task 2 - Copy Module.
+     ansible.builtin.copy:
+      src: /home/devops/aws
+      dest: /tmp/
+      owner: devops
+      group: sudo
+      mode: 0777
+
+   - name: Task 3 - apt module to install apache2.
+     ansible.builtin.apt:
+      name: apache2
+      update_cache: yes
+      state: present
+
+   - name: Task 4 - Service Module
+     ansible.builtin.service:
+      name: apache2
+      state: restarted
+      enabled: true
+
+   - name: Task 5 - apt module to download wget
+     ansible.builtin.apt:
+      name: wget
+      state: present
+
+   - name: Task 6 - get url module to download files from web.
+     ansible.builtin.get_url:
+        url: https://freewebsitetemplates.com/download/space-science.zip
+        dest: /var/www/html/
+        mode: 0777
+
+   - name: Task 7 - apt module to download zip package.
+     ansible.builtin.apt:
+      name: unzip
+      update_cache: yes
+      state: present

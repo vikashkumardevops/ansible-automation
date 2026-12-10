@@ -2,7 +2,7 @@
 ---
 - name: Play 1 for Installing apache & netstat on ubuntu
   hosts: ubuntu
-  become: yes
+  become: yes #become: yes (means sudo/root access is provided to install packages, it make the user as sudo user) 
   gather_facts: yes
   tasks:
     - name: Task 1 - Installing apache2 on ubuntu

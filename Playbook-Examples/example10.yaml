@@ -1,0 +1,12 @@
+#Install java on ubuntu node
+
+---
+- name: Play 1 - Installing Java on Ubuntu Nodes
+  hosts: ubuntu
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Task 1 - Using apt module to install openjdk-21-jdk
+      ansible.builtin.apt:
+        name: openjdk-21-jdk
+        state: present

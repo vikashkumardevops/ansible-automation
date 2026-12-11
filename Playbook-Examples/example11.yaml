@@ -1,0 +1,14 @@
+#Uninstalling the Java jdk package from ubuntu.
+
+---
+- name: Play for uninstalling the java jdk package from ubuntu node.
+  hosts: ubuntu
+  become: yes
+  gather_facts: no #Here i have explicitly disabled gathering facts to speed up the execution.
+  tasks:
+    - name: Task 1 - Uninstalling the Java jdk package and unwanted dependencies from ubuntu node.
+      ansible.builtin.apt:
+        name: openjdk-21-jdk
+        state: absent
+        autoremove: true
+        purge: true

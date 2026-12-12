@@ -8,7 +8,9 @@
    - name: Task 1 - Install Java on Ubuntu via apt module.
      ansible.builtin.apt:
       name: openjdk-21-jdk
-      state: present
+      state: absent
+      autoremove: true
+      purge: true
 
 - name: Play 2 - Install Java on RedHat Based Amazon Nodes.
   hosts: amazon
@@ -18,4 +20,5 @@
   - name: Task 1 - Install Java on RedHat Based Amazon Nodes via dnf module.
     ansible.builtin.dnf:
       name: java-21-amazon-corretto-devel
-      state: present
+      state: absent
+      autoremove: true

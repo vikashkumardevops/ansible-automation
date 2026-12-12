@@ -1,0 +1,12 @@
+#Using Ansible Facts as variable and installing the java on Ubuntu OS.
+---
+- name: Play to use ansible facts variable.
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks:
+   - name: Task 1 - Using ansible facts and apt module to install java-jdk-21
+     ansible.builtin.apt:
+      name: openjdk-21-jdk
+      state: present
+     when: ansible_facts['os_family'] == "Debian"

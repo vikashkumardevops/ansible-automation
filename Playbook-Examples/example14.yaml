@@ -1,0 +1,21 @@
+#Install Javan open-jdk in both OS distribution by separate plays.
+---
+- name: Play 1 - Install java jdk in ubuntu nodes.
+  hosts: ubuntu
+  become: yes
+  gather_facts: yes
+  tasks:
+   - name: Task 1 - Install Java on Ubuntu via apt module.
+     ansible.builtin.apt:
+      name: openjdk-21-jdk
+      state: present
+
+- name: Play 2 - Install Java on RedHat Based Amazon Nodes.
+  hosts: amazon
+  become: yes
+  gather_facts: yes
+  tasks:
+  - name: Task 1 - Install Java on RedHat Based Amazon Nodes via dnf module.
+    ansible.builtin.dnf:
+      name: java-21-amazon-corretto-devel
+      state: present

@@ -1,0 +1,18 @@
+#This Playbook using ansible_facts for both RedHat & Ubuntu OS.
+---
+- name: Play 1 - Using ansible_facts
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks:
+   - name: Task 1 - For Ubuntu Nodes
+     ansible.builtin.apt:
+      name: openjdk-21-jdk
+      state: present
+     when: ansible_facts['os_family'] == "Debian"
+
+   - name: Task 2 - For RedHat Nodes
+     ansible.builtin.dnf:
+      name: java-21-amazon-corretto-devel
+      state: present
+     when: ansible_facts['os_family'] == "RedHat"

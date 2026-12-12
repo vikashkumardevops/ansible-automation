@@ -1,0 +1,12 @@
+#This playbook is regarding using ansible_facts variable and dnf module to install java on RedHat based nodes.
+---
+- name: Play 1 - Installing java on amazon nodes.
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks:
+   - name: Task 1 - Using ansible_facts variable to install java.
+     ansible.builtin.dnf:
+      name: java-21-amazon-corretto-devel
+      state: present
+     when: ansible_facts['os_family'] == "RedHat"

@@ -1,0 +1,45 @@
+---
+- name: Play 1 - Using (vars:) variable to perform tasks.
+  hosts: all
+  become: yes
+  gather_facts: yes
+  vars:
+    file: /home/devops/stars
+    dir: /home/devops/gcp
+    copy: /home/devops/stars
+    node_dest: /tmp/
+    pkg:
+     - tree
+     - net-tools
+    #  - curl
+     - jq
+     - rsync
+     - vim
+     - git
+  tasks:
+    - name: Task 1 - File module with variables.
+      ansible.builtin.file:
+        path: "{{ file }}"
+        state: touch
+
+    - name: Task 2 - File module to create a directory using variables.
+      ansible.builtin.file:
+        path: "{{ dir }}"
+        state: directory
+
+    - name: Task 3 - Copy module to copy the file from {{ copy }} to {{ node_dest }}
+      ansible.builtin.copy:
+       src: "{{ copy }}"
+       dest: "{{ node_dest }}"
+
+    - name: Task 4 - apt module to install packages over ubuntu using variables.
+      ansible.builtin.apt:
+        name: "{{ pkg }}"
+        state: present
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: Task 5 - dnf module to install packages over Amazon Nodes using variables.
+      ansible.builtin.dnf:
+        name: "{{ pkg }}"
+        state: present
+      when: ansible_facts['os_family'] == "RedHat"     

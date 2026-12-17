@@ -1,0 +1,25 @@
+---
+- name: Play 1 - Using In Playbook - variables "vars"
+  hosts: all
+  become: yes
+  gather_facts: yes
+  vars:
+    ubuntu: apache2
+    redhat: httpd
+  tasks:
+    - name: Task 1 - Installing webserver on ubuntu node via variable.
+      ansible.builtin.apt:
+        name: "{{ ubuntu }}"
+        update_cache: yes
+        state: absent
+        purge: true
+        autoremove: true
+      when: ansible_facts['os_family'] == "Debian"
+  
+    - name: Task 2 - Installing webserver on RedHat node via variable.
+      ansible.builtin.dnf:
+        name: "{{ redhat }}"
+        update_cache: yes
+        state: absent
+        autoremove: true        
+      when: ansible_facts['os_family'] == "RedHat"

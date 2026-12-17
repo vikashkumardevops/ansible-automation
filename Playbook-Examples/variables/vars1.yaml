@@ -1,0 +1,14 @@
+file: /home/devops/stars
+dir: /home/devops/gcp
+copy: /home/devops/stars
+node_dest: /tmp/
+pkg:
+  - tree
+  - net-tools
+  - jq
+  - rsync
+  - vim
+  - git
+  - nginx
+  - apache2
+  - httpd

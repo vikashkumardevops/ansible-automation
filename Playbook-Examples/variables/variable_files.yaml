@@ -1,0 +1,36 @@
+---
+- name: Play 1 - using variable_files as variable to perform the tasks.
+  hosts: all
+  become: yes
+  vars_files:
+    - /home/devops/examples/variables/vars1.yaml
+  tasks:
+    - name: Task 1 - Using file module to remove file.
+      ansible.builtin.file:
+        path: "{{ file }}"
+        state: absent
+
+    - name: Task 2 - File Module - deleting directory.
+      ansible.builtin.file:
+        path: "{{ dir }}"
+        state: absent
+    
+    - name: Task 3 - Using file module to remove file.
+      ansible.builtin.file:
+        path: "{{ copy }}"
+        state: absent
+
+    - name: Task 4 - apt module - removing packages
+      ansible.builtin.apt:
+        name: "{{ pkg }}"
+        state: absent
+        purge: true
+        autoremove: true
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: Task 5 - dnf module - removing packages
+      ansible.builtin.dnf:
+        name: "{{ pkg }}"
+        state: absent
+        autoremove: true
+      when: ansible_facts['os_family'] == "RedHat"

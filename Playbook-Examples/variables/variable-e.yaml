@@ -1,0 +1,90 @@
+#Always remember the variable priority.
+#Variable passed during the runtime (via -e command) is the topmost priority over any other variables types.
+#Priority wise:-
+#  -e > hosts/inventory_file > vars_files > vars:
+#   <-------------------------------------------  PRIORITY
+
+---
+- name: Play 1 - Using -e command variable.
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Task 1 - File module to touch {{ file }}
+      ansible.builtin.file:
+        path: "{{ file }}"
+        state: touch
+    
+    - name: Task 2 - File module to create a {{ dir }}directory
+      ansible.builtin.file:
+        path: "{{ dir }}"
+        state: directory
+
+    - name: Task 3 - Copy module to copy {{ copy }} to {{ node_dest }}
+      ansible.builtin.copy:
+        src: "{{ copy }}"
+        dest: "{{ node_dest }}"
+    
+    - name: Task 4 - apt module to install {{ pkg }} on ubuntu.
+      ansible.builtin.apt:
+        name: "{{ pkg }}"
+        state: present
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: Task 5 - dnf module to install {{ pkg }}
+      ansible.builtin.dnf:
+        name: "{{ pkg }}"
+        state: present
+      when: ansible_facts['os_family'] == "RedHat"
+
+
+
+
+# Output Below:
+# devops@ansible-node:~/examples/variables$ ansible-playbook variable-e.yaml -e file=/home/devops/stars -e dir=/home/devops/gcp -e copy=/home/devops/nice -e node_dest=/tmp/ -e pkg=tree;git
+
+# PLAY [Play 1 - Using -e command variable.] *****************************************************************************************************
+
+# TASK [Gathering Facts] *************************************************************************************************************************
+# [WARNING]: Platform linux on host 172.31.108.148 is using the discovered Python interpreter at /usr/bin/python3.9, but future installation of
+# another Python interpreter could change the meaning of that path. See https://docs.ansible.com/ansible-
+# core/2.17/reference_appendices/interpreter_discovery.html for more information.
+# ok: [172.31.108.148]
+# [WARNING]: Platform linux on host 172.31.22.239 is using the discovered Python interpreter at /usr/bin/python3.10, but future installation of
+# another Python interpreter could change the meaning of that path. See https://docs.ansible.com/ansible-
+# core/2.17/reference_appendices/interpreter_discovery.html for more information.
+# ok: [172.31.22.239]
+# [WARNING]: Platform linux on host 172.31.100.46 is using the discovered Python interpreter at /usr/bin/python3.9, but future installation of
+# another Python interpreter could change the meaning of that path. See https://docs.ansible.com/ansible-
+# core/2.17/reference_appendices/interpreter_discovery.html for more information.
+# ok: [172.31.100.46]
+
+# TASK [Task 1 - File module to touch /home/devops/stars] ****************************************************************************************
+# changed: [172.31.22.239]
+# changed: [172.31.108.148]
+# changed: [172.31.100.46]
+
+# TASK [Task 2 - File module to create a /home/devops/gcpdirectory] ******************************************************************************
+# changed: [172.31.22.239]
+# changed: [172.31.108.148]
+# changed: [172.31.100.46]
+
+# TASK [Task 3 - Copy module to copy /home/devops/nice to /tmp/] *********************************************************************************
+# changed: [172.31.22.239]
+# changed: [172.31.108.148]
+# changed: [172.31.100.46]
+
+# TASK [Task 4 - apt module to install tree on ubuntu.] ******************************************************************************************
+# skipping: [172.31.100.46]
+# skipping: [172.31.108.148]
+# changed: [172.31.22.239]
+
+# TASK [Task 5 - dnf module to install tree] *****************************************************************************************************
+# skipping: [172.31.22.239]
+# changed: [172.31.108.148]
+# changed: [172.31.100.46]
+
+# PLAY RECAP *************************************************************************************************************************************
+# 172.31.100.46              : ok=5    changed=4    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+# 172.31.108.148             : ok=5    changed=4    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+# 172.31.22.239              : ok=5    changed=4    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0  

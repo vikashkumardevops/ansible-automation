@@ -1,0 +1,30 @@
+---
+- name: Play to install packages via simple loop.
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Task 1 - Install packages using apt module via simple loop.
+      ansible.builtin.apt:
+        name: "{{ item }}"
+        state: present
+        # purge: true
+        # autoremove: true
+      with_items:
+        - apache2
+        - wget
+        - tree
+        - net-tools
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: Task 2 - Install packages using dnf module via simple loop.
+      ansible.builtin.dnf:
+        name: "{{ item }}"
+        state: present
+        # autoremove: true
+      with_items:
+        - httpd
+        - wget
+        - tree
+        - net-tools
+      when: ansible_facts['os_family'] == "RedHat"

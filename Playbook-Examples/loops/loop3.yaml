@@ -1,0 +1,42 @@
+#Simple Loop with Variable example.
+---
+- name: Play 1 - Simple loop with vars.
+  hosts: all
+  become: yes
+  gather_facts: yes
+  vars:
+   file:
+    - /tmp/file1
+    - /tmp/file2
+    - /tmp/file3
+   dir:
+    - /tmp/aws
+    - /tmp/azure
+    - /tmp/gcp
+   copy:
+    - /tmp/aws
+    - /tmp/azure
+    - /tmp/gcp
+
+  tasks:
+    - name: Task 1 - file module to create files.
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: touch
+      with_items: "{{ file }}"
+
+    - name: Task 2 - File module to create directories.
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+      with_items: "{{ dir }}"
+
+    - name: Task 3 - Copy module to copy files form /etc/passwd  to /tmp/*
+      ansible.builtin.copy:
+        src: /etc/passwd
+        dest: "{{ item }}"
+      with_items: "{{ copy }}"
+
+    - name: Task 4 - Delete all items inside /tmp/* via shell module.
+      ansible.builtin.shell:
+        cmd: rm -rf /tmp/*

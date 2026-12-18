@@ -1,0 +1,19 @@
+#Loops in Ansible
+#1. Simple Loop -> Using "{{ item }}" variable and with_items condition in the task.
+#2. Nested Loop
+#3. Hashed Loop
+
+---
+- name: Play 1 - First Loop Method - SIMPLE LOOP.
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Task 1 - file module - using simple LOOP.
+      ansible.builtin.file:
+        path: "{{ item }}"  #/tmp/akash. Here we are using {{ item }} variable to use the values of with_items: and perform the Looping of path.
+        state: touch
+      with_items: #By using this with_items, it will perform the looping and create all files on the path (/tmp/) mentioned in the {{ item }} variable.
+        - /tmp/akash
+        - /tmp/vikash
+        - /tmp/shivam

@@ -14,6 +14,6 @@
         path: "{{ item }}"  #/tmp/akash. Here we are using {{ item }} variable to use the values of with_items: and perform the Looping of path.
         state: touch
       with_items: #By using this with_items, it will perform the looping and create all files on the path (/tmp/) mentioned in the {{ item }} variable.
-        - /tmp/akash
-        - /tmp/vikash
-        - /tmp/shivam
+        - /tmp/aws
+        - /tmp/azure
+        - /tmp/gcp

@@ -1,0 +1,32 @@
+---
+- name: Play 1 - Second example of Simple Loop.
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Task 1 - file module to create files using simple loops {{ item }}
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: touch
+      with_items:
+        - /tmp/file1
+        - /tmp/file2
+        - /tmp/file3
+
+    - name: Task 2 - Create directories via file module.
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+      with_items:
+        - /tmp/aws
+        - /tmp/azure
+        - /tmp/gcp
+
+    - name: Task 3 - Copy file from /etc/passwd to /tmp/dir
+      ansible.builtin.copy:
+        src: /etc/passwd
+        dest: "{{ item }}"
+      with_items:
+        - /tmp/aws
+        - /tmp/azure
+        - /tmp/gcp

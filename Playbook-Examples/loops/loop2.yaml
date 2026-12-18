@@ -30,3 +30,7 @@
         - /tmp/aws
         - /tmp/azure
         - /tmp/gcp
+
+    - name: Task 4 - Delete directory using shell command.
+      ansible.builtin.shell:
+        cmd: rm -rf /tmp/*

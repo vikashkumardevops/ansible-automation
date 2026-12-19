@@ -1,0 +1,14 @@
+---
+- name: Play to create users.
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Task 1 - Create users using user module.
+      ansible.builtin.user:
+        name: "{{ item.username }}"
+        group: "{{ item.group }}"
+      with_items:
+        - { username: 'aws', group: 'dev' }
+        - { username: 'azure', group: 'test' }
+        - { username: 'gcp', group: 'prod' }

@@ -1,0 +1,11 @@
+---
+- name: To Demonstrate the nested loops
+  hosts: all
+  become: yes
+  tasks:
+    - ansible.builtin.copy:
+        src: "{{ item[0] }}"
+        dest: "{{ item[1] }}"
+      with_nested:
+        - [ '/etc/passwd','/etc/group','/etc/fstab' ]
+        - [ '/tmp','/mnt','/opt' ]

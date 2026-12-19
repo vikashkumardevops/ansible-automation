@@ -1,0 +1,46 @@
+---
+- name: Play 2 - Creating multiple files in multiple directories via simple & nested loops.
+  hosts: all
+  become: yes
+  gather_facts: yes
+  vars:
+    dir:
+     - /tmp/aws
+     - /tmp/azure
+     - /tmp/gcp
+     - /tmp/oci
+
+    file:
+     - /opt/ec2
+     - /opt/vm
+     - /opt/engine
+     - /opt/instance
+
+    destination:
+     - /tmp/aws/
+     - /tmp/azure/
+     - /tmp/gcp/
+     - /tmp/oci/
+
+  tasks:
+    - name: Task 1 - creating multiple directories.
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+      with_items:
+        - "{{ dir }}"
+
+    - name: Task 2 - creating multiple files in above directories.
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: touch
+      with_items:
+        - "{{ file }}"
+
+    - name: Task 3 - Copy files from {{ file }} to {{ destination }}
+      ansible.builtin.copy:
+        src: "{{ item[0] }}"
+        dest: "{{ item[1] }}"
+      with_nested: 
+        - "{{ file }}"
+        - "{{ destination }}"

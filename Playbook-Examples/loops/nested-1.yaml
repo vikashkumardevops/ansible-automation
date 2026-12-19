@@ -1,0 +1,16 @@
+---
+- name: Play - Using Nested Loop
+  hosts: all
+  become: yes
+  gather_facts: yes
+  vars:
+    source: /etc/group
+    destination: /tmp/
+  tasks:
+    - name: Task 1 - Copy module to create files.
+      ansible.builtin.copy:
+        src: "{{ item[0] }}" # [0] means the first item in the with_nested values.
+        dest: "{{ item[1] }}" # [1] means the second item values of the nested loop.
+      with_nested: # Here we are using with_nested variable instead of with_items as it is nested loops.
+        - "{{ source }}"
+        - "{{ destination }}"

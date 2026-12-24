@@ -15,3 +15,12 @@
         - ansible_distribution_major_version == "22"
         - ansible_os_family == "Debian"
 
+    - name: Task 2 - same when conditions for RedHat based distribution.
+      ansible.builtin.dnf:
+        name: httpd
+        state: absent
+        autoremove: true
+      when:
+        - ansible_distribution == "Amazon"
+        - ansible_distribution_major_version == "2023"
+        - ansible_os_family == "RedHat"

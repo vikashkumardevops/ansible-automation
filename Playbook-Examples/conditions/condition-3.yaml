@@ -1,0 +1,12 @@
+---
+- name: Play 1 for using != conditional variable in the tasks.
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Using != (Not equal to) conditional variable.
+      ansible.builtin.apt:
+        name: apache2
+        update_cache: yes
+        state: present
+      when: ansible_distribution != "Amazon" # Here i have deliberately added not equal to (!=) variable.

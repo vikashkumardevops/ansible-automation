@@ -1,0 +1,12 @@
+---
+- name: Play to use different when conditions (like "or")
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Task 1 - Installing apache2
+      ansible.builtin.apt:
+        name: apache2
+        update_cache: yes
+        state: present
+      when: ansible_distribution_major_version == "22" or ansible_os_family == "Debian"

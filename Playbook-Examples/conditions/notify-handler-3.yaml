@@ -1,0 +1,19 @@
+---
+- name: Play to test notify & handlers.
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Task 1 - lineinfile module
+      ansible.builtin.lineinfile:
+        path: /tmp/test # path (required): Target file path on the remote host
+        state: absent # state: present (default) or absent (removes matching lines).
+        regexp: Hi this is just a test for notify & handlers. # regexp: Regular expression used to find an existing line to replace.
+      when: ansible_os_family == "Debian"
+      notify: lineremoved
+
+  handlers:
+    - name: lineremoved
+      ansible.builtin.copy:
+        src: /tmp/test
+        dest: /home/devops/examples/conditions/

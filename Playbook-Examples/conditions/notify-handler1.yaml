@@ -1,0 +1,19 @@
+---
+- name: Play to test notify & handlers
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: file module to create a file.
+      ansible.builtin.file:
+        path: /tmp/test
+        state: touch
+      when: ansible_facts['os_family'] == "Debian"
+      notify: filecopied # Here notify is added with the filecopied variable.
+
+  handlers: # Here we are using handler after notifying the fileupload, it will only run if the task is executed in the notify.
+    - name: filecopied # The name should be the same as in the notify.
+      ansible.builtin.service:
+        name: apache2
+        state: restarted
+        enabled: yes

@@ -1,0 +1,28 @@
+---
+- name: Play to test register & debug modules.
+  hosts: ubuntu
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Task 1 - Command module to check apache status.
+      ansible.builtin.command:
+        cmd: systemctl is-active apache2
+      register: status #register ka kaam output store karna hai, task failure ko prevent karna nahi.
+      failed_when: false #failed_when: false ka kaam task ko failed mark hone se rokna hai.
+      when: ansible_os_family == "Debian"
+
+    - name: Task 2 - Debug the registered output.
+      ansible.builtin.debug:
+        var: status
+    
+    - name: Task 3 - Command module to start the apache service.
+      ansible.builtin.command:
+        command: systemctl start apache2
+      when: status.rc != 0
+
+#Ansible treats any non-zero return code as a task failure by default.
+# Linux mein:
+# rc = 0 means command successful.
+# rc != 0 means command failure (by default, Ansible ke perspective se).
+# Ansible ka default behaviour hai:
+# Agar koi task fail hota hai, toh us host par subsequent tasks execute nahi hote.

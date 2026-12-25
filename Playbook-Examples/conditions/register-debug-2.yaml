@@ -1,0 +1,26 @@
+---
+- name: Play to test register and debug module.
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Task 1 - stat module # The ansible.builtin.stat module retrieves file and filesystem status on Linux and Unix target hosts. It functions similarly to the Linux stat command and is primarily used with register to make playbooks conditional. (For Windows targets, use ansible.windows.win_stat instead.)
+      ansible.builtin.stat:
+        path: /tmp/test
+      register: isexists
+      when: ansible_os_family == "Debian"
+
+    - name: Task 2 - debug module
+      ansible.builtin.debug:
+        var: isexists
+    - name: Task 3 - Add line if file exists.
+      ansible.builtin.copy:
+        content: "This is a test"
+        dest: /tmp/test
+      when: isexists.stat.exists == true
+
+    - name: Task 4 - If not exists then create a file.
+      ansible.builtin.file:
+        path: /tmp/test
+        state: touch
+      when: isexists.stat.exists == false

@@ -10,3 +10,9 @@
         update_cache: yes
         state: present
       when: ansible_distribution_major_version == "22" or ansible_os_family == "Debian"
+
+    - name: Install package on non-Ubuntu systems
+      ansible.builtin.package:
+        name: httpd
+        state: present
+      when: ansible_facts['distribution'] != "Ubuntu"

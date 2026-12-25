@@ -7,7 +7,7 @@
     - name: Task 1 - Using notify here.
       ansible.builtin.lineinfile:
         path: /tmp/test
-        line: adding second line to the sa  me the test file. # Line: The exact line text to ensure is present (appended to the end of the file by default).
+        line: adding second line to the same the test file. # Line: The exact line text to ensure is present (appended to the end of the file by default).
       when: ansible_os_family == "Debian"
       notify: 
         - lineappended

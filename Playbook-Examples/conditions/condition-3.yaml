@@ -4,9 +4,17 @@
   become: yes
   gather_facts: yes
   tasks:
-    - name: Using != (Not equal to) conditional variable.
+    - name: Task 1 - Using != (Not equal to) conditional variable.
       ansible.builtin.apt:
         name: apache2
         update_cache: yes
         state: present
       when: ansible_distribution != "Amazon" # Here i have deliberately added not equal to (!=) variable.
+
+    - name: Task 2 - Uninstalling Apache webserver from ubuntu using != (Not equal to)
+      ansible.builtin.apt:
+        name: apache2
+        state: absent
+        purge: true
+        autoremove: true
+      when: ansible_distribution != "Amazon"

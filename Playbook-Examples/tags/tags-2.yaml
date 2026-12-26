@@ -1,0 +1,23 @@
+---
+- name: Play for ansible tags examples.
+  hosts: ubuntu
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Task 1 - Uninstalling the tree package via tags.
+      ansible.builtin.apt:
+        name: tree
+        state: absent
+        purge: true
+        autoremove: true
+      tags: tree
+
+    - name: Task 2 - Uninstalling the ngnix package via tags.
+      ansible.builtin.apt:
+        name: nginx
+        state: absent
+        purge: true
+        autoremove: true
+      tags: 
+       - nginx
+       - webserver

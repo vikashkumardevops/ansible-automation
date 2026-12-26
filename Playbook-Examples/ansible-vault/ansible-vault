@@ -1,0 +1,371 @@
+Ansible Vault – Complete Notes with Practical Examples
+
+1. What is Ansible Vault?
+Ansible Vault is a feature in Ansible used to encrypt sensitive information such as:
+
+Usernames and passwords
+
+Database credentials
+
+SSH private keys
+
+API tokens
+
+AWS access keys
+
+Sensitive variables
+
+Ansible Vault encrypts files and individual variables so that sensitive information is not stored in plain text.
+
+Example: Suppose you have a playbook that creates a Linux user with a password. Instead of storing the password in plain text, you can encrypt it using Ansible Vault.
+
+2. Check Ansible Vault version
+
+bash
+ansible --version
+Check Vault command help:
+
+
+bash
+ansible-vault --help
+3. Create an encrypted file using Ansible Vault
+Command:
+
+
+bash
+ansible-vault create secret.yaml
+Ansible will ask you to enter a Vault password.
+
+Example:
+
+
+text
+New Vault password:
+Confirm New Vault password:
+After entering the password, Ansible opens the default editor.
+
+Add the following content:
+
+
+yaml
+username: devops
+password: MySecretPassword@123
+db_password: Database@123
+Save and exit.
+
+Now check the file:
+
+
+bash
+cat secret.yaml
+Output will look similar to:
+
+
+text
+$ANSIBLE_VAULT;1.1;AES256
+613364353535623637343638623233...
+Encrypted
+ The sensitive information is now encrypted.
+
+4. View an encrypted file
+If you want to see the original content without decrypting the file permanently:
+
+
+bash
+ansible-vault view secret.yaml
+It will prompt for the Vault password.
+
+After entering the correct password:
+
+
+yaml
+username: devops
+password: MySecretPassword@123
+db_password: Database@123
+5. Edit an encrypted file
+If you want to modify an existing encrypted file:
+
+
+bash
+ansible-vault edit secret.yaml
+Enter the Vault password.
+
+The file opens in an editor. Make your changes and save.
+
+Ansible automatically encrypts the updated file when you exit.
+
+6. Encrypt an existing file
+Suppose you already have a plain-text file.
+
+Create a file:
+
+
+bash
+vim credentials.yaml
+Add:
+
+
+yaml
+username: admin
+password: Admin@123
+Now encrypt it:
+
+
+bash
+ansible-vault encrypt credentials.yaml
+Verify:
+
+
+bash
+cat credentials.yaml
+The content will now be encrypted.
+
+7. Decrypt an encrypted file
+To decrypt an encrypted file permanently:
+
+
+bash
+ansible-vault decrypt credentials.yaml
+Enter the Vault password.
+
+Now:
+
+
+bash
+cat credentials.yaml
+Output:
+
+
+yaml
+username: admin
+password: Admin@123
+Important: decrypt removes encryption from the file. Be careful when using it in production.
+
+8. Change Vault password
+If you want to change the existing Vault password:
+
+
+bash
+ansible-vault rekey secret.yaml
+It will ask for:
+
+Old Vault password.
+
+New Vault password.
+
+Confirmation of the new password.
+
+The file remains encrypted, but with the new password.
+
+9. Encrypt a single variable using encrypt_string
+Ansible also allows you to encrypt individual variables instead of encrypting the entire YAML file.
+
+Command:
+
+
+bash
+ansible-vault encrypt_string 'MySecretPassword@123' --name 'user_password'
+Enter the Vault password.
+
+Output will look similar to:
+
+
+yaml
+user_password: !vault |
+          $ANSIBLE_VAULT;1.1;AES256
+          613364353535623637343638623233...
+You can directly copy this encrypted variable into your playbook or variable file.
+
+Another example:
+
+
+bash
+ansible-vault encrypt_string 'Admin@123' --name 'password'
+Advantage: You can encrypt only sensitive values while keeping other variables readable.
+
+10. Practical example – Use Ansible Vault with a playbook
+Let's create a real-world example.
+
+Step 1: Create an encrypted variable file
+
+
+bash
+ansible-vault create secret.yaml
+Add:
+
+
+yaml
+username: devops
+user_password: MySecretPassword@123
+Save and exit.
+
+Step 2: Create a playbook
+
+File: vault-demo.yaml
+
+
+yaml
+---
+- name: Play to demonstrate Ansible Vault.
+  hosts: ubuntu
+  become: yes
+  gather_facts: no
+
+  vars_files:
+    - secret.yaml
+
+  tasks:
+    - name: Create a Linux user.
+      ansible.builtin.user:
+        name: "{{ username }}"
+        password: "{{ user_password | password_hash('sha512') }}"
+        state: present
+Note: The password_hash filter hashes the password before passing it to the Linux user module. In production, use a securely generated password and consider storing a precomputed password hash in Vault.
+
+Step 3: Execute the playbook
+
+
+bash
+ansible-playbook vault-demo.yaml --ask-vault-pass
+Ansible asks:
+
+
+text
+Vault password:
+Enter your Vault password.
+
+Ansible decrypts secret.yaml in memory and uses its variables during execution.
+
+Practical result
+The Linux user devops will be created on the managed node.
+
+11. Execute playbook using a Vault password file
+Instead of entering the Vault password every time, you can store the password in a separate file.
+
+Create:
+
+
+bash
+echo 'MyVaultPassword@123' > vault-pass.txt
+Set restrictive permissions:
+
+
+bash
+chmod 600 vault-pass.txt
+Execute:
+
+
+bash
+ansible-playbook vault-demo.yaml --vault-password-file vault-pass.txt
+Ansible reads the Vault password from the file automatically.
+
+Production recommendation: Avoid committing vault-pass.txt to Git. Prefer a secure secret manager or protected CI/CD credentials.
+
+12. Important Ansible Vault commands – Quick revision
+Command
+
+Description
+
+ansible-vault create file.yaml
+
+Create encrypted file
+
+ansible-vault view file.yaml
+
+View encrypted file
+
+ansible-vault edit file.yaml
+
+Edit encrypted file
+
+ansible-vault encrypt file.yaml
+
+Encrypt existing file
+
+ansible-vault decrypt file.yaml
+
+Decrypt file
+
+ansible-vault rekey file.yaml
+
+Change Vault password
+
+ansible-vault encrypt_string
+
+Encrypt individual variable
+
+ansible-playbook playbook.yaml --ask-vault-pass
+
+Execute with Vault password
+
+ansible-playbook playbook.yaml --vault-password-file pass.txt
+
+Execute using password file
+
+13. Ansible Vault interview questions
+Q1. What is Ansible Vault?
+
+Ansible Vault is a feature used to encrypt sensitive data such as passwords, credentials, and secret variables.
+
+Q2. Can we encrypt a single variable instead of an entire file?
+
+Yes. We can use:
+
+
+bash
+ansible-vault encrypt_string
+Q3. What is the difference between view and edit?
+
+view: Displays decrypted content without modifying the encrypted file.
+
+edit: Opens the encrypted file for modification and re-encrypts it after saving.
+
+Q4. What is the difference between encrypt and decrypt?
+
+encrypt: Converts plain-text content into encrypted content.
+
+decrypt: Converts encrypted content into plain text.
+
+Q5. Can we use multiple Vault passwords?
+
+Yes. Ansible supports Vault IDs.
+
+Example:
+
+
+bash
+ansible-vault create --vault-id dev@prompt dev-secret.yaml
+Execute:
+
+
+bash
+ansible-playbook vault-demo.yaml --vault-id dev@prompt
+Q6. Does Ansible Vault encrypt the entire playbook automatically?
+
+No. You must explicitly encrypt the file or individual variables containing sensitive information.
+
+$ ansible-vault --help
+
+usage: ansible-vault [-h] [--version] [-v] {create,decrypt,edit,view,encrypt,encrypt_string,rekey} ...
+
+encryption/decryption utility for Ansible data files
+
+positional arguments:
+  {create,decrypt,edit,view,encrypt,encrypt_string,rekey}
+    create              Create new vault encrypted file
+    decrypt             Decrypt vault encrypted file
+    edit                Edit vault encrypted file
+    view                View vault encrypted file
+    encrypt             Encrypt YAML file
+    encrypt_string      Encrypt a string
+    rekey               Re-key a vault encrypted file
+
+options:
+  --version             show program's version number, config file location, configured module search path, module location, executable
+                        location and exit
+  -h, --help            show this help message and exit
+  -v, --verbose         Causes Ansible to print more debug messages. Adding multiple -v will increase the verbosity, the builtin plugins
+                        currently evaluate up to -vvvvvv. A reasonable level to start is -vvv, connection debugging might require -vvvv. This
+                        argument may be specified multiple times.
+
+See 'ansible-vault <command> --help' for more information on a specific command.

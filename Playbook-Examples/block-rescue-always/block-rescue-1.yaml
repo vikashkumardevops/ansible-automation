@@ -1,0 +1,47 @@
+---
+- name: Block Rescue Always Example
+  hosts: ubuntu
+  become: yes
+  # block ke andar tasks aate hain. Aur block khud tasks section ke andar define hota hai.
+  tasks:                  # 1. Tasks section
+    - name: My block      # 2. Block task
+      block:              # 3. Block keyword
+
+        - name: Task 1    # 4. Tasks inside block
+          ansible.builtin.debug:
+            msg: "Task 1 executed"
+
+        - name: Task 2
+          ansible.builtin.debug:
+            msg: "Task 2 executed"
+
+      rescue:             # 5. Rescue section
+        - name: Rescue task
+          ansible.builtin.debug:
+            msg: "Block failed"
+
+      always:             # 6. Always section
+        - name: Always task
+          ansible.builtin.debug:
+            msg: "Always executed"
+
+
+# Hierarchy समझिए
+
+# tasks:
+#   block:
+#    -  Task 1
+#    -  Task 2
+
+#   rescue:
+#     - Rescue Task
+
+#   always:
+#     - Always Task
+
+# याद रखने का आसान तरीका
+# tasks के अंदर block आता है।
+
+# block के अंदर multiple tasks आते हैं।
+
+# rescue और always, block के अंदर नहीं, बल्कि block के sibling level पर आते हैं।

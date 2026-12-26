@@ -1,0 +1,41 @@
+---
+- name: Play to test block, rescue & always attributes.
+  hosts: ubuntu
+  become: yes
+  gather_facts: no
+  tasks:
+    - name: Task 1 - Using block, rescue & always.
+      block: # block ke andar tasks aate hain. Aur block khud tasks section ke andar define hota hai.
+        - name: copy module to test the block & rescue.
+          ansible.builtin.copy:
+           src: /tmp/aws
+           dest: /tmp/
+
+      rescue:
+        - name: file module to create a file.
+          ansible.builtin.file:
+            path: /tmp/aws
+            state: touch
+            
+        - name: Adding line using lineinfile module.
+          ansible.builtin.lineinfile:
+            path: /tmp/aws
+            line: "This is a test for block,rescue & always attributes."  
+    
+      always: # This won't have any dependency over above tasks as it will run always.
+        - name: apt module to install tree package.
+          ansible.builtin.apt:
+            name: tree
+            update_cache: yes
+            state: present
+
+# How your playbook will execute
+# Assuming /tmp/aws does not exist on the Ansible controller:
+
+# BLOCK: Copy module attempts to copy /tmp/aws to the managed node. It fails because the source file is missing.
+
+# RESCUE – Task 1: File module creates /tmp/aws on the managed node.
+
+# RESCUE – Task 2: Lineinfile adds your specified line to /tmp/aws.
+
+# ALWAYS: APT module installs the tree package.

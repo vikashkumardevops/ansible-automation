@@ -1,0 +1,28 @@
+# Ansible tags are labels attached to tasks, blocks, roles, or plays that let you selectively run or skip specific parts of a playbook.
+#they save execution time on large playbooks when you only need to apply configuration changes, install packages, or run debugging steps.
+#You can assign one or multiple tags at different levels of your playbook.
+
+# $ ansible-playbook site.yml --tags "nginx,config"
+---
+- name: Play to use ansible tags.
+  hosts: ubuntu
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Task 1 - Install Tree package using tags.
+      ansible.builtin.apt:
+        name: tree
+        update_cache: yes
+        state: present
+        # purge: true
+        # autoremove: true
+      tags: tree
+
+    - name: Task 2 - Install nginx package using tags.
+      ansible.builtin.apt:
+        name: nginx
+        update_cache: yes
+        state: present
+      tags: 
+        - nginx
+        - webserver

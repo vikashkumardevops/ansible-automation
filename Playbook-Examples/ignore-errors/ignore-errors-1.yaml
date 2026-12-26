@@ -1,0 +1,23 @@
+#To prevent a failed task from stopping your Ansible playbook, add ignore_errors: true (or yes) directly to the task.
+#While ignore_errors: true is quick, it still prints red error messages in your logs and masks real issues if overused.
+---
+- name: Play 1 - Use ignore-error
+  hosts: ubuntu
+  become: yes
+  gather_facts: no
+  tasks:
+    - name: Task 1 - Using copy module with ignore error.
+      ansible.builtin.copy:
+        src: /tmp/aws
+        dest: /tmp/
+      ignore_errors: yes # To prevent a failed task from stopping your Ansible playbook, add ignore_errors: true (or yes) directly to the task
+
+    - name: Task 2 - Install nginx webserver.
+      ansible.builtin.apt:
+        name: nginx
+        update_cache: yes
+        state: present
+
+ #Note on unreachable hosts. 
+ #ignore_errors only catches task failures; if a host goes offline or becomes unreachable,
+ #Ansible will still halt execution for that host unless you use ignore_unreachable: true.       
